@@ -1,0 +1,316 @@
+html,body{
+    margin: 0;
+    padding: 0;
+}
+
+#topBanner {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background: linear-gradient(135deg, #c0e0f0, #7cb0e5); /* 青系に変更 */
+  color: #333333;
+  padding: 8px 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #ccc;
+  font-family: 'Yomogi', 'Kosugi Maru', sans-serif;
+  overflow: hidden;
+  font-weight: bold;
+}
+
+/*光のアニメーション*/
+#topBanner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 150%;
+  height: 100%;
+  background: linear-gradient(
+  120deg,
+  transparent 0%,
+    rgba(255, 255, 255, 0.3) 45%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.3) 55%,
+  transparent 100%
+);
+  transform: skewX(-30deg);
+  animation: shine 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0% {
+    left: -150%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/*以下ツールのボタン*/
+.toolBtn {
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e0f7f3 0%, #a0ede0 100%); /* ミント系のグラデーション */
+  color: #1a4c45; /* 読みやすい深緑 */
+  box-shadow: 0 6px 12px rgba(160, 237, 224, 0.4); /* 淡い緑の影 */
+  transition: filter 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  margin-right: 10px;
+}
+
+.toolBtn:hover {
+  background: linear-gradient(135deg, #b3f0e6 0%, #6ed7c3 100%);
+  box-shadow: 0 8px 16px rgba(110, 215, 195, 0.6);
+  color: #103b35;
+}
+
+/*以下ツールの説明の文字*/
+.toolLetter {
+  font-size: 16px;
+  color: #1a4c45;
+  font-weight: 600;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* 文字の表示 */
+.letter{
+  margin-top:15px;
+  color: #5a3e0c;
+  font-weight: 600;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* フォント一覧の文字の表示 */
+.fontletter{
+  font-size: 16px;
+  color: #000000;
+  font-weight: 600;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/*サンプルテキスト*/
+.sampleText{
+  font-size: 16px;
+  color: #000000;
+  font-weight: 600;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.probletter{
+  color: #000000;
+  font-weight: 600;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+#mid{
+  font-size: 20px;
+}
+
+#min{
+  font-size: 16px
+}
+
+/*フォントを横４列に*/
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4列に並べる */
+  gap: 16px;
+}
+
+/* ベースカラー */
+:root {
+  --primary-light: #cce7ff;
+  --primary-main: #3399ff;
+  --primary-dark: #2673cc;
+  --primary-shadow: rgba(51, 153, 255, 0.5);
+  --text-color: #1a3f66;
+}
+
+/*文字入力場所*/
+.textInput {
+  width: 200px;
+  height: 24px;
+  border: 2px solid var(--primary-main);
+  border-radius: 4px;
+  background-color: var(--primary-light);
+  color: #333;
+  padding: 2px 6px;
+  font-size: 14px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  outline: none;
+}
+
+.toolInput:focus {
+  background-color: white;
+  border-color: var(--primary-main);
+  box-shadow: 0 0 0 2px rgba(0, 100, 200, 0.2); /* 任意で強調 */
+}
+
+/* チェックボックス */
+.toolCheckbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--primary-main);
+  border-radius: 4px;
+  background-color: var(--primary-light);
+  cursor: pointer;
+  position: relative;
+  margin-right: 8px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.toolCheckbox:checked {
+  background-color: var(--primary-main);
+  border-color: var(--primary-main);
+}
+
+.toolCheckbox:checked::after {
+  content: "✔";
+  color: white;
+  font-size: 14px;
+  position: absolute;
+  top: 0;
+  left: 4px;
+}
+
+/* スライダー */
+.toolSlider {
+  appearance: none;          /* 標準プロパティ */
+  -webkit-appearance: none;  /* Safari・Chrome用 */
+  -moz-appearance: none;     /* Firefox用 */
+  width: 200px;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-main) 0%, var(--primary-light) 100%);
+  border-radius: 5px;
+  outline: none;
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
+
+
+.toolSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--primary-main);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--primary-shadow);
+  transition: background 0.3s ease;
+}
+
+.toolSlider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--primary-main);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--primary-shadow);
+}
+
+/* 数値入力 */
+.toolInput {
+  width: 80px;
+  padding: 6px 10px;
+  font-size: 16px;
+  border: 2px solid var(--primary-main);
+  border-radius: 8px;
+  background-color: var(--primary-light);
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.toolInput:focus {
+  border-color: var(--primary-dark);
+  box-shadow: 0 0 8px var(--primary-shadow);
+}
+
+/* カラー入力（color picker） */
+.toolColorInput {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 50px;
+  height: 30px;
+  border: 2px solid var(--primary-main);
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: transparent;
+  padding: 0;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.toolColorInput:hover {
+  border-color: var(--primary-dark);
+  box-shadow: 0 0 6px var(--primary-shadow);
+}
+
+/* カラー入力のデフォルトスタイルを消す（Webkit系） */
+.toolColorInput::-webkit-color-swatch-wrapper {
+  padding: 0;
+  border-radius: 8px;
+}
+
+.toolColorInput::-webkit-color-swatch {
+  border-radius: 8px;
+  border: none;
+}
+
+/* Firefox用カラー入力の見た目調整 */
+.toolColorInput::-moz-color-swatch {
+  border-radius: 8px;
+  border: none;
+}
+
+.settingletter{
+  font-size: 16px;
+  color: #000000;
+  font-weight: 600;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.settingButton {
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-main) 100%);
+  color: var(--text-color);
+  box-shadow: 0 6px 12px var(--primary-shadow);
+  transition: filter 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  margin-right: 10px;
+}
+
+.settingButton:hover {
+  background: linear-gradient(135deg, var(--primary-main) 0%, var(--primary-dark) 100%);
+  box-shadow: 0 8px 16px var(--primary-shadow);
+  color: #103b35;
+}
+
+.highlight {
+  font-weight: bold;
+  color: #d32f2f; /* 強調の赤 */
+  background-color: #fff3f3; /* 背景で目立たせる */
+  padding: 2px 4px;
+  border-radius: 3px;
+}

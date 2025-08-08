@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <meta charset="UTF-8"/>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Comic+Neue&family=Dancing+Script&family=DotGothic16&family=Great+Vibes&family=Indie+Flower&family=Kaisei+Decol&family=Kaisei+Opti&family=Kaisei+Tokumin&family=Kosugi&family=Kosugi+Maru&family=M+PLUS+1p&family=M+PLUS+Rounded+1c&family=Montserrat&family=Murecho&family=New+Tegomin&family=Noto+Sans+JP&family=Noto+Serif+JP&family=Open+Sans&family=Oswald&family=Permanent+Marker&family=Playfair+Display&family=Raleway&family=Reggae+One&family=Rock+Salt&family=RocknRoll+One&family=Roboto&family=Satisfy&family=Sawarabi+Gothic&family=Sawarabi+Mincho&family=Shippori+Mincho&family=Shippori+Mincho+B1&family=Stick&family=Yomogi&family=Zen+Antique&family=Zen+Antique+Soft&family=Zen+Kaku+Gothic+Antique&family=Zen+Kaku+Gothic+New&family=Zen+Kurenaido&family=Zen+Maru+Gothic&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="makeletter.css">
+
+    <title>文字作成サイト</title>
+        <style>
+        nav {
+            background: #f0f0f0;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: #3202ac;
+            font-weight: bold;
+        }
+        section {
+            scroll-margin-top: 80px;
+            margin-top: 40px;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#tool"><i class="fas fa-tool" style="margin-top: 6px"></i>ツール選択</a> | 
+        <a href="#edit"><i class="fas fa-tool" style="margin-top: 6px"></i>文字作成</a> | 
+        <a href="#problem"><i class="fas fa-tool" style="margin-top: 6px"></i>使用上の注意</a>
+    </nav>
+
+    <div id="topBanner">
+        <span>文字作成サイト</span>
+    </div>
+
+    <section id="tool">
+        <h2>ほかのツール一覧</h2>
+        
+        <div>
+            <button id="editer" class="toolBtn">画像編集</button>
+            <label class="toolLetter">　:複数の画像を1枚の写真や画像に文字を入れたりしたいときはここ！</label>
+        </div>
+
+        <div style="margin-top: 25px">
+            <button id="template" class="toolBtn">テンプレート</button>
+            <label class="toolLetter">　:表の枠などのテンプレートはここから入手できます！</label>
+        </div>
+
+        <div style="margin-top: 25px">
+            <button id="color" class="toolBtn">カラーパレット</button>
+            <label class="toolLetter">　:どのような色がどのようなRGBなのか1目でわかるのはここ！</label>
+        </div>
+    </section>
+
+    <section id="edit">
+        <h2 class="letter">文字作成</h2>
+
+        <div style="margin-top: 20px;">
+            <input type="text" id="inputText" class="textInput" placeholder="表示する文字を入力">
+        </div>
+
+        <div style="margin-top: 20px">
+            <button class="settingButton" id="downloadPng">PNGで保存</button>
+            <label class="settingletter">　:作成が終了したらここで保存</label>
+        </div>
+
+
+        <div style="margin-top: 20px;">
+            <label id="mid" class="letter">日本語対応フォント</label>
+        </div>
+        <div id="jpFontsContainer" class="font-grid"></div>
+
+        <div style="margin-top: 20px;">
+            <label id="mid" class="letter">日本語非対応フォント</label>
+        </div>
+        <div id="nonJpFontsContainer" class="font-grid"></div>
+
+        <div style="margin-top: 20px;">
+            <label class="settingletter">文字色：</label>
+            <input class="toolColorInput" type="color" id="fontColor" value="#000000">
+            <input class="toolInput" type="text" id="fontColorRgb" placeholder="例: 0,0,0" style="width:100px; margin-left:10px;">
+            <label class="settingletter">(入力例:0,0,0)</label>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <label class="settingletter">文字の太さ（10〜900）：</label>
+            <input class="toolInput" type="number" id="fontWeight" min="10" max="900" step="5" value="400">
+        </div>
+
+        <div style="margin-top: 20px;">
+            <label class="settingletter">輪郭色：</label>
+            <input class="toolColorInput" type="color" id="strokeColor" value="#ff0000">
+            <input class="toolInput" type="text" id="strokeColorRgb" placeholder="例: 255,0,0" style="width:100px; margin-left:10px;">
+            <label class="settingletter">(入力例:0,0,0)</label>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <label class="settingletter">輪郭の太さ（0〜10）：</label>
+            <input class="toolInput" type="number" id="strokeWidth" min="0" max="10" step="1" value="2">
+        </div>
+
+        <div style="margin-top: 20px;">
+        <label class="settingletter">
+            <input type="checkbox" class="toolCheckbox" id="shadowToggle">
+            影をつける
+        </label>
+        </div>
+
+        <div id="shadowOptions" style="margin-left: 20px; display: none;">
+        <div>
+            <label for="shadowColor" class="settingletter">影の色：</label>
+            <input class="toolColorInput" type="color" id="shadowColor" value="#000000">
+        </div>
+        <div>
+            <label for="shadowBlur" class="settingletter">ぼかし（発光強さ）：</label>
+            <input class="toolSlider" type="range" id="shadowBlur" min="0" max="50" value="10">
+        </div>
+        <div>
+            <label for="shadowOffsetX" class="settingletter">横のずれ：</label>
+            <input class="toolInput" type="number" id="shadowOffsetX" value="4">
+        </div>
+        <div>
+            <label for="shadowOffsetY" class="settingletter">縦のずれ：</label>
+            <input class="toolInput" type="number" id="shadowOffsetY" value="4">
+        </div>
+        </div>
+
+        <canvas id ="previewCanvas" width="500" height="200"></canvas>
+    </section>
+
+    <section id="problem">
+        <h2 class="letter">使用上の注意</h2>
+        <label class="probletter" id="mid">本サイトのサービスを利用して作成された画像やコンテンツを利用する場合、以下の条件に<span class="highlight">同意したもの</span>とみなします。</label>
+        <br><label>　</label>
+        <br><label class="probletter" id="mid" style="margin-top:20px">1.クレジット表記について</label>
+        <br><label class="probletter" id="min">商用利用の場合のみクレジット表記を<span class="highlight">義務</span>とします。</label>
+        <br><label class="probletter" id="min">個人使用などの非商用利用に関してはクレジット表記をしてもらえたら嬉しいですがなくても大丈夫です。</label>
+        <br><label>　</label>
+        <br><label class="probletter" id="mid">2.免責事項</label>
+        <br><label class="probletter" id="min">本サイトは本コンテンツの利用によるトラブルや損害に関して一切の責任を負いません。</label>
+        <br><label>　</label>
+        <br><label class="probletter" id="mid">3.禁止事項</label>
+        <br><label class="probletter" id="min">・本サイトのサーバーなどの機能を破壊、妨害</label>
+        <br><label class="probletter" id="min">・不正アクセス</label>
+        <br><label class="probletter" id="min">・ほかのユーザーの成りすまし</label>
+        <br><label class="probletter" id="min">・第三者の知的財産権、肖像権、プライバシー、名誉、その他権利の侵害</label>
+        <br><label class="probletter" id="min">・そのほか、開発者が不適切と判断する行為</label>
+        <br><label class="probletter" id="min">以上の行為を禁止する。</label>
+        <br><label>　</label>
+        <br><label class="probletter" id="mid">4.文字作成において</label>
+        <br><label class="probletter" id="min">当サイトの文字作成機能をご利用の際は、公序良俗に反する言葉や、不適切な表現の使用はお控えください。</label>
+        <br><label class="probletter" id="min">すべての方にとって安心してご利用いただける環境づくりにご協力をお願いいたします。</label>
+        <br><label>　</label>
+        <br><label class="probletter" id="mid">5.本サイトについて</label>
+        <br><label class="probletter" id="min">本サイトは個人で楽しく開発しています。</label>
+        <br><label class="probletter" id="min">プロのエンジニアではないため、ところどころバグがあるかもしれません。</label>
+        <br><label class="probletter" id="min">ご理解いただけるととても嬉しいです！</label>
+        <br><label>　</label>
+        <br><label class="probletter" id="mid">6.推奨機種について</label>
+        <br><label class="probletter" id="min">本サイトはPCかつ最新のGoogle Chrome / Edge / Safariでの使用を推奨しています。</label>
+        <br><label class="probletter" id="min">その他のブラウザでは正常に動作しない場合があります。</label>
+    </section>
+
+<script src="makeletter.js" defer></script>
+</body>
+</html>
